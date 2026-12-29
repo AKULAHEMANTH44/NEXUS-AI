@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #030712;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Holographic Grid Background */
+.holo-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+}
+
+.holo-radial {
+  background: radial-gradient(circle at 50% 30%, rgba(14, 165, 233, 0.08) 0%, rgba(99, 102, 241, 0.03) 40%, transparent 70%);
+}
+
+/* Subtle holographic rim lighting */
+.holo-border {
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  box-shadow: 0 0 15px -3px rgba(14, 165, 233, 0.05);
+}
+
+.holo-border-active {
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 25px -3px rgba(14, 165, 233, 0.15);
+}
+
+.holo-border-alert {
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  box-shadow: 0 0 25px -3px rgba(239, 68, 68, 0.2);
+}
+
+/* Custom scrollbar for cyber/holographic panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
+}
+
+/* Stability & Accessibility: Prevent unwanted browser scroll-anchoring jumps and respect reduced motion */
+html, body {
+  overflow-anchor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
